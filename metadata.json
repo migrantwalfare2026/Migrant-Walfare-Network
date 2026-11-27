@@ -1,0 +1,6 @@
+{
+  "name": "Migrant Welfare Network",
+  "description": "Organization management app for Migrant Welfare Network featuring member onboarding, admin approval, subscriptions, donations, income/expense ledger, help requests, meetings, notices, real-time chat, and PDF reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

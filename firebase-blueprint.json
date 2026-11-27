@@ -1,0 +1,366 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized organization administrator record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "assignedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "email", "displayName", "assignedBy", "createdAt"]
+    },
+    "OrgSettings": {
+      "title": "OrgSettings",
+      "description": "Organization branding, bylaws, contact info, monthly fee, and sequential member counter",
+      "type": "object",
+      "properties": {
+        "orgName": { "type": "string" },
+        "orgNameBn": { "type": "string" },
+        "tagline": { "type": "string" },
+        "taglineBn": { "type": "string" },
+        "about": { "type": "string" },
+        "aboutBn": { "type": "string" },
+        "mission": { "type": "string" },
+        "missionBn": { "type": "string" },
+        "rules": { "type": "string" },
+        "rulesBn": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "contactAddress": { "type": "string" },
+        "monthlyFee": { "type": "number" },
+        "currency": { "type": "string" },
+        "memberCounter": { "type": "integer" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "orgName", "orgNameBn", "tagline", "taglineBn", "about", "aboutBn",
+        "mission", "missionBn", "rules", "rulesBn", "contactEmail", "contactPhone",
+        "contactAddress", "monthlyFee", "currency", "memberCounter", "updatedBy", "updatedAt"
+      ]
+    },
+    "PhoneIndex": {
+      "title": "PhoneIndex",
+      "description": "Uniqueness index preventing duplicate phone registrations",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "phoneNumber", "createdAt"]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "Organization member profile, approval status, and role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "memberId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "email": { "type": "string" },
+        "dateOfBirth": { "type": "string" },
+        "permanentAddress": { "type": "string" },
+        "currentAddress": { "type": "string" },
+        "passportNumber": { "type": "string" },
+        "hostCountry": { "type": "string" },
+        "occupation": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "active", "inactive", "suspended", "rejected"] },
+        "role": { "type": "string", "enum": ["member", "admin"] },
+        "rejectionReason": { "type": "string" },
+        "joinedDate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "uid", "memberId", "fullName", "phoneNumber", "email", "dateOfBirth",
+        "permanentAddress", "currentAddress", "hostCountry", "occupation",
+        "status", "role", "joinedDate", "createdAt", "updatedAt"
+      ]
+    },
+    "SubscriptionPayment": {
+      "title": "SubscriptionPayment",
+      "description": "Monthly member subscription payment and verification record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "memberId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "month": { "type": "string" },
+        "year": { "type": "integer" },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["bkash", "nagad", "rocket", "bank", "cash"] },
+        "transactionId": { "type": "string" },
+        "paymentDate": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "proofBase64": { "type": "string" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "rejected"] },
+        "verifiedByUid": { "type": "string" },
+        "verifiedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "memberId", "memberName", "month", "year", "amount",
+        "paymentMethod", "transactionId", "paymentDate", "receiptNumber",
+        "status", "createdAt", "updatedAt"
+      ]
+    },
+    "Donation": {
+      "title": "Donation",
+      "description": "Organization donation record with verification and receipt metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "memberId": { "type": "string" },
+        "donorName": { "type": "string" },
+        "donationType": { "type": "string", "enum": ["general", "special", "relief", "emergency"] },
+        "amount": { "type": "number" },
+        "purpose": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["bkash", "nagad", "rocket", "bank", "cash"] },
+        "transactionId": { "type": "string" },
+        "donationDate": { "type": "string" },
+        "receiptNumber": { "type": "string" },
+        "proofBase64": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "rejected"] },
+        "verifiedByUid": { "type": "string" },
+        "verifiedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "memberId", "donorName", "donationType", "amount", "purpose",
+        "paymentMethod", "transactionId", "donationDate", "receiptNumber",
+        "status", "createdAt", "updatedAt"
+      ]
+    },
+    "LedgerTransaction": {
+      "title": "LedgerTransaction",
+      "description": "Confirmed organization income and expense ledger entry",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "category": {
+          "type": "string",
+          "enum": [
+            "subscription", "general_donation", "special_donation", "other_income",
+            "member_relief", "medical_aid", "emergency_aid", "office_expense", "other_expense"
+          ]
+        },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "txDate": { "type": "string" },
+        "relatedRefId": { "type": "string" },
+        "proofBase64": { "type": "string" },
+        "recordedByUid": { "type": "string" },
+        "recordedByName": { "type": "string" },
+        "voided": { "type": "boolean" },
+        "voidReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "type", "category", "amount", "description", "txDate",
+        "recordedByUid", "recordedByName", "voided", "createdAt", "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin audit log entry",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["actorUid", "actorName", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Organization notice or announcement",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["general", "urgent", "meeting", "subscription", "news"] },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["title", "body", "category", "authorUid", "authorName", "pinned", "createdAt", "updatedAt"]
+    },
+    "Meeting": {
+      "title": "Meeting",
+      "description": "Organization meeting or event",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "agenda": { "type": "string" },
+        "dateTimeText": { "type": "string" },
+        "locationOrLink": { "type": "string" },
+        "onlineMeeting": { "type": "boolean" },
+        "minutes": { "type": "string" },
+        "decisions": { "type": "string" },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "cancelled"] },
+        "createdByUid": { "type": "string" },
+        "createdByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "title", "agenda", "dateTimeText", "locationOrLink", "onlineMeeting",
+        "status", "createdByUid", "createdByName", "createdAt", "updatedAt"
+      ]
+    },
+    "MeetingRsvp": {
+      "title": "MeetingRsvp",
+      "description": "Member RSVP response for a meeting",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "memberName": { "type": "string" },
+        "memberId": { "type": "string" },
+        "response": { "type": "string", "enum": ["going", "maybe", "not_going"] },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "memberName", "memberId", "response", "updatedAt"]
+    },
+    "HelpRequest": {
+      "title": "HelpRequest",
+      "description": "Member help request or complaint ticket",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "memberId": { "type": "string" },
+        "memberName": { "type": "string" },
+        "requestType": { "type": "string", "enum": ["help", "complaint"] },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "contactInfo": { "type": "string" },
+        "attachmentBase64": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "under_review", "approved", "rejected", "completed"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId", "memberId", "memberName", "requestType", "category",
+        "title", "description", "contactInfo", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Summary metadata for a member-admin support chat thread",
+      "type": "object",
+      "properties": {
+        "memberUid": { "type": "string" },
+        "memberName": { "type": "string" },
+        "memberId": { "type": "string" },
+        "lastMessage": { "type": "string" },
+        "lastSenderRole": { "type": "string", "enum": ["member", "admin"] },
+        "unreadByAdmin": { "type": "integer" },
+        "unreadByMember": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "memberUid", "memberName", "memberId", "lastMessage",
+        "lastSenderRole", "unreadByAdmin", "unreadByMember", "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message in a member-admin chat thread",
+      "type": "object",
+      "properties": {
+        "memberUid": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["member", "admin"] },
+        "text": { "type": "string" },
+        "attachmentType": { "type": "string", "enum": ["none", "image", "document"] },
+        "attachmentName": { "type": "string" },
+        "attachmentBase64": { "type": "string" },
+        "readByAdmin": { "type": "boolean" },
+        "readByMember": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "memberUid", "senderUid", "senderName", "senderRole", "text",
+        "attachmentType", "readByAdmin", "readByMember", "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Authorized admin UIDs"
+    },
+    "/org_settings/{docId}": {
+      "schema": { "$ref": "#/entities/OrgSettings" },
+      "description": "Singleton organization settings document at config"
+    },
+    "/phone_index/{phoneKey}": {
+      "schema": { "$ref": "#/entities/PhoneIndex" },
+      "description": "Unique normalized phone number index"
+    },
+    "/members/{uid}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Member profiles keyed by Firebase Auth UID"
+    },
+    "/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/SubscriptionPayment" },
+      "description": "Monthly subscription payments"
+    },
+    "/donations/{donationId}": {
+      "schema": { "$ref": "#/entities/Donation" },
+      "description": "Member and general donations"
+    },
+    "/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/LedgerTransaction" },
+      "description": "Confirmed organization income and expense ledger"
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable admin audit log trail"
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "Organization notices and announcements"
+    },
+    "/meetings/{meetingId}": {
+      "schema": { "$ref": "#/entities/Meeting" },
+      "description": "Organization meetings and events"
+    },
+    "/meetings/{meetingId}/rsvps/{uid}": {
+      "schema": { "$ref": "#/entities/MeetingRsvp" },
+      "description": "Member RSVPs for a meeting"
+    },
+    "/help_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/HelpRequest" },
+      "description": "Member help requests and complaints"
+    },
+    "/chats/{memberUid}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Admin-member chat thread summaries"
+    },
+    "/chats/{memberUid}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages within an admin-member chat thread"
+    }
+  }
+}
